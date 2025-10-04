@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phishing Email Detector</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Phishing Email Detector 🎣</h1>
+      <p>
+        Paste the content of an email below to check if it's a phishing attempt.
+      </p>
+
+      <form action="/" method="post">
+        <textarea name="email_text" placeholder="Enter email text here...">
+{{ email_text or '' }}</textarea
+        >
+        <br />
+        <button type="submit">Check Email</button>
+      </form>
+
+      {% if prediction %}
+      <div
+        class="result {{ 'phishing' if 'Phishing' in prediction else 'safe' }}"
+      >
+        <strong>Result:</strong> {{ prediction }}
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>
